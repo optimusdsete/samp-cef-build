@@ -9,11 +9,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Clone samp-cef
+      - name: Clone repos
         run: |
           git clone https://github.com/zottce/samp-cef.git
+          git clone https://github.com/zottce/samp-client-api.git
           cd samp-cef
           git checkout f14fe4f
+          cd ../samp-client-api
+          git checkout d497ffa
+          cd ..
 
       - name: Apply patch
         run: |
