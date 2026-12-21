@@ -39,4 +39,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: server
-          path: samp-cef/target/i686-pc-windows-msvc/release/server.dll   
+          path: samp-cef/target/i686-pc-windows-msvc/release/*.dll   
