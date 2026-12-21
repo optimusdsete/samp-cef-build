@@ -8,7 +8,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Clone repos
         run: |
           git clone https://github.com/zottce/samp-cef.git
@@ -18,27 +17,22 @@ jobs:
           cd ../samp-client-api
           git checkout d497ffa
           cd ..
-
       - name: Apply patch
         run: |
           cd samp-cef
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/German-Samplife/samplife-essentials/main/cef/nur-maus.patch" -OutFile "nur-maus.patch"
           git apply nur-maus.patch
-
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: i686-pc-windows-msvc
-
       - name: Build
         run: |
           cd samp-cef
           cargo build --release --package cef-server --target i686-pc-windows-msvc
-
       - name: List output
         run: |
           Get-ChildItem -Path "samp-cef/target/i686-pc-windows-msvc/release/" -Filter "*.dll" -Recurse | Select-Object FullName
-
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
